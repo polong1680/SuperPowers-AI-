@@ -12,11 +12,14 @@
 # Single source of truth for the workspace location, so task-brief and
 # review-package cannot drift to different directories.
 #
+# The workspace root can be overridden via $SUPERPOWERS_WORKSPACE_DIR.
+# Defaults to <repo-root>/.superpowers.
+#
 # Usage: sdd-workspace
 set -euo pipefail
 
 root=$(git rev-parse --show-toplevel)
-dir="$root/.superpowers/sdd"
+dir="${SUPERPOWERS_WORKSPACE_DIR:-$root/.superpowers}/sdd"
 mkdir -p "$dir"
 printf '*\n' > "$dir/.gitignore"
 cd "$dir" && pwd
